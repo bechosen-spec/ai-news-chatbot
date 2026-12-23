@@ -1,6 +1,6 @@
 [project]
 name = "ai-news-chatbot"
-version = "0.2.1"
+version = "0.3.0"
 description = "Grounded retrieval-augmented Nigerian news chatbot API"
 requires-python = ">=3.11,<3.14"
 

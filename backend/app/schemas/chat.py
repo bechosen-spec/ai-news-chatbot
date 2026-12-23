@@ -8,6 +8,7 @@ class ChatRequest(BaseModel):
 
     question: str = Field(min_length=2, max_length=2_000)
     conversation_id: str | None = None
+    article_id: str | None = Field(default=None, min_length=1, max_length=64)
     category: str | None = Field(default=None, pattern=r"^[a-z][a-z0-9_-]{1,79}$")
     source: str | None = Field(default=None, pattern=r"^[a-z][a-z0-9_-]{1,79}$")
     published_after: datetime | None = None
@@ -49,6 +50,7 @@ class MessageResponse(BaseModel):
     citations: list[dict] | None
     status: str
     created_at: datetime
+    limitations: list[str] = Field(default_factory=list)
 
 
 class ConversationSummary(BaseModel):

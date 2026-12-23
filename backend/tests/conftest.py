@@ -41,7 +41,7 @@ def client(tmp_path):
             model_metadata_path=metadata_path,
             database_url="sqlite://",
             admin_api_key="test-admin-key",
-            chat_access_tokens='{"reader-a-token":"reader-a","reader-b-token":"reader-b"}',
+            auth_rate_limit=10,
         )
     )
     Base.metadata.create_all(app.state.engine)

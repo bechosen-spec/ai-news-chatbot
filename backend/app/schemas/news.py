@@ -117,3 +117,27 @@ class ArticleAdminUpdate(BaseModel):
 
     category_slug: str | None = Field(default=None, pattern=r"^[a-z][a-z0-9_-]{1,79}$")
     is_deleted: bool | None = None
+
+
+class AdminArticleSummary(ArticleSummary):
+    predicted_category: str | None
+    corrected_category: str | None
+    is_deleted: bool
+    source_metadata: dict | None
+
+
+class AdminArticlePage(BaseModel):
+    items: list[AdminArticleSummary]
+    page: int
+    page_size: int
+    total: int
+    pages: int
+
+
+class AdminOverviewResponse(BaseModel):
+    article_count: int
+    active_source_count: int
+    ingestion_run_count: int
+    failed_ingestion_run_count: int
+    chat_provider_configured: bool
+    model_available: bool
