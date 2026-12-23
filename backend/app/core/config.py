@@ -15,6 +15,8 @@ class Settings(BaseSettings):
     app_version: str = "0.3.0"
     app_env: str = "development"
     database_url: str = "sqlite:///./ai_news.db"
+    db_pool_size: int = Field(default=1, ge=1, le=20)
+    db_max_overflow: int = Field(default=0, ge=0, le=50)
     model_path: Path = Path("ml/artifacts/selected_model.joblib")
     model_metadata_path: Path = Path("ml/artifacts/model_metadata.json")
     allowed_origins: Annotated[list[str], NoDecode] = Field(
@@ -22,6 +24,7 @@ class Settings(BaseSettings):
     )
     log_level: str = "INFO"
     admin_api_key: SecretStr | None = None
+    cron_secret: SecretStr | None = None
     ingestion_timeout_seconds: float = Field(default=15.0, ge=1, le=60)
     ingestion_retry_limit: int = Field(default=3, ge=1, le=5)
     news_excerpt_max_characters: int = Field(default=1_500, ge=200, le=5_000)

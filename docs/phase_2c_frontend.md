@@ -23,10 +23,12 @@ VITE_CSRF_COOKIE_NAME=ai_news_csrf
 ```
 
 Vite exposes only variables prefixed with `VITE_`, so do not put secrets there. The Vercel
-rewrite in `vercel.json` routes client-side URLs to `index.html`. Configure each Vercel production
-and preview environment with the intended backend URL; add each exact allowed origin to backend
-`ALLOWED_ORIGINS`. Cookie domain, `Secure`, and `SameSite` behavior must match the selected domain
-arrangement; see the [authentication notes](phase_2c_authentication.md).
+rewrite in `vercel.json` routes client-side URLs to `index.html`. The frontend Vercel project uses
+`frontend/` as its root. Set its API URL to a sibling custom domain such as
+`https://api.example.com`, then allow the exact frontend origin in backend `ALLOWED_ORIGINS`.
+Production uses `COOKIE_SECURE=true` and `COOKIE_SAMESITE=lax` with same-site custom domains.
+Default Vercel project and preview domains can be cross-site, and third-party cookie blocking can
+break authentication. See the [authentication notes](phase_2c_authentication.md).
 
 ```bash
 npm ci

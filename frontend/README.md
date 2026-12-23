@@ -6,4 +6,6 @@ not at `http://localhost:8000`; `VITE_CSRF_COOKIE_NAME` should match the backend
 
 See [the main README](../README.md) for local backend setup and
 [the frontend guide](../docs/phase_2c_frontend.md) for routes, checks, API integration, and voice
-behavior. The Vercel SPA rewrite is configured in `vercel.json`.
+behavior. The Vercel project root is this directory. Its `vercel.json` keeps SPA navigation
+working. Production `VITE_API_BASE_URL` should point to a sibling custom API domain so browser
+session cookies remain same-site.

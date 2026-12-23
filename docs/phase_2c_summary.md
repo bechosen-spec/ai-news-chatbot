@@ -16,10 +16,12 @@ Implemented areas:
 - Admin counts/status, source metadata inspection, category correction, soft delete, bounded
   ingestion, and persisted run/failure inspection.
 - Alembic revision 0004, safe administrator provisioning, legacy conversation claiming utility,
-  Vercel SPA rewrite, Railway deployment notes, and frontend CI checks.
+  Vercel Python and static frontend configuration, a secured scheduled-ingestion endpoint, Neon
+  environment guidance, and frontend/backend CI checks.
 
 The exact test results, test-only fixtures, and checks that need a physical browser, live provider,
 PostgreSQL, or deployment are in [Phase 2C testing](phase_2c_testing.md). No production deployment
-or database migration has been run. Phase 3 should verify PostgreSQL migrations and secure cookie
-behavior on chosen domains, set live secrets, smoke-test the selected provider, and validate the
+or database migration has been run. The Vercel function bundle and cold-start memory have not been
+measured by a linked Vercel build. Phase 3 should verify PostgreSQL migrations and secure cookie
+behavior on the chosen domains, set live secrets, smoke-test the selected provider, and validate the
 deployed experience before academic demonstration.

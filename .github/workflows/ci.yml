@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements-dev.txt
       - run: ruff check .
       - run: ruff format --check .
       - run: pytest
@@ -34,7 +34,7 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-      - run: pip install -r ../requirements.txt
+      - run: pip install -r ../requirements-dev.txt
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint

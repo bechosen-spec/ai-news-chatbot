@@ -7,7 +7,7 @@ server-side and are not retrained or replaced.
 ```mermaid
 flowchart LR
   Browser[React + TypeScript + Vite] -->|JSON, cookies, CSRF header| API[FastAPI]
-  API --> DB[(SQLite locally / PostgreSQL in Railway)]
+  API --> DB[(SQLite locally / managed PostgreSQL)]
   API --> SVM[Selected Linear SVM artifact]
   API --> RAG[Phase 2B retrieval and citations]
   RAG --> Provider[Configured LLM provider]
@@ -54,8 +54,10 @@ identifies the owner and runs the explicit claim command documented in
 
 ## Operational shape
 
-Vercel serves the static SPA; Railway serves FastAPI and PostgreSQL. The frontend contains no
-provider or database secrets. CORS uses exact configured origins and credentials. Database
-migrations run as a release operation, not on each web worker start. The API health endpoints report
-readiness without exposing secret values. Details and remaining checks are in the
-[deployment plan](deployment_plan.md).
+Vercel can serve the static SPA and run FastAPI through its Python ASGI runtime as separate projects
+from this monorepo. Neon or another managed PostgreSQL provider stores persistent application data.
+The frontend contains no provider or database secrets. CORS uses exact configured origins and
+credentials. Production browser sessions require same-site custom hostnames for the frontend and
+API. Database migrations run as a release operation, not on each function start. The in-memory
+authentication limiter remains per warm process and needs a Vercel WAF or shared limiter for
+production. Details and checks are in the [deployment plan](deployment_plan.md).

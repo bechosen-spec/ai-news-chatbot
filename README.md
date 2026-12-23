@@ -11,7 +11,7 @@ Use Python 3.11–3.13 and Node.js 22. From the repository root:
 
 ```bash
 python -m venv .venv
-.venv/bin/pip install -r requirements.txt
+.venv/bin/pip install -r requirements-dev.txt
 cp .env.example .env
 .venv/bin/alembic upgrade head
 .venv/bin/uvicorn backend.app.main:app --reload
@@ -67,10 +67,14 @@ session authentication, persistent chat, and role-protected administration. See
 [Phase 2C architecture](docs/phase_2c_architecture.md) and
 [authentication details](docs/phase_2c_authentication.md) for contracts and security behavior.
 
-The frontend reads `VITE_API_BASE_URL`; the backend uses explicit `ALLOWED_ORIGINS`. Vercel SPA
-routing is configured in `frontend/vercel.json`. The existing Railway Dockerfile remains the API
-container entry point. Production deployment and live provider validation are Phase 3 tasks; see
-[the deployment plan](docs/deployment_plan.md).
+The frontend and FastAPI backend are prepared as separate Vercel projects from this monorepo. The
+backend project uses the repository root and Vercel's Python ASGI runtime. The frontend project uses
+`frontend/` and its SPA fallback. Both can use Neon or another managed PostgreSQL provider. Use
+same-site custom domains for browser session cookies, such as `news.example.com` and
+`api.example.com`. The Vercel backend configuration includes a bounded daily cron for RSS ingestion.
+See [the deployment plan](docs/deployment_plan.md) and the
+[backend environment example](backend/.env.example) before provisioning the projects and database.
+No production deployment has been made.
 
 For all supported commands and current environment variables, see
 [frontend setup](docs/phase_2c_frontend.md). Never put provider, database, or admin credentials in

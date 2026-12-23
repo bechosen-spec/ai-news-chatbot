@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from backend.app.api.routes.admin_news import router as admin_news_router
 from backend.app.api.routes.auth import router as auth_router
 from backend.app.api.routes.chat import router as chat_router
+from backend.app.api.routes.cron import router as cron_router
 from backend.app.api.routes.health import router as health_router
 from backend.app.api.routes.ml import router as ml_router
 from backend.app.api.routes.news import router as news_router
@@ -28,7 +29,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     settings.model_path = resolve_path(settings.model_path, PROJECT_ROOT)
     settings.model_metadata_path = resolve_path(settings.model_metadata_path, PROJECT_ROOT)
     configure_logging()
-    engine = create_database_engine(settings.database_url)
+    engine = create_database_engine(
+        settings.database_url,
+        pool_size=settings.db_pool_size,
+        max_overflow=settings.db_max_overflow,
+    )
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -69,6 +74,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(auth_router)
     app.include_router(admin_news_router)
     app.include_router(chat_router)
+    app.include_router(cron_router)
     return app
 
 

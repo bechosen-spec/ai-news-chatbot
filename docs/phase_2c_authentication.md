@@ -11,8 +11,11 @@ last-seen time is refreshed at most every five minutes.
 
 Passwords are stored as salted scrypt hashes (`N=2^14`, `r=8`, `p=1`, 32-byte output), never as
 plaintext. Password changes require the current password and revoke the account's other sessions.
-Login and registration have configurable per-process, per-IP sliding-window limits. Errors do not
-distinguish an unknown account from a wrong password.
+Login and registration have configurable per-process, per-IP sliding-window limits. On Vercel,
+each warm function process has its own counter and cold starts reset it. Configure Vercel WAF
+rate-limit rules for login and registration before public launch. Use a shared service such as Redis
+if limits must also be enforced by email or across application processes. Errors do not distinguish
+an unknown account from a wrong password.
 
 ## CSRF and browser configuration
 
@@ -25,10 +28,15 @@ the API hostname. The CSRF token alone cannot authenticate a request. When an `O
 present, unsafe authentication and cookie-authenticated requests require an exact
 `ALLOWED_ORIGINS` match. CORS credentials are enabled only for that allowlist.
 
-Local defaults are `COOKIE_SECURE=false` and `COOKIE_SAMESITE=lax`. HTTPS production must set
-`COOKIE_SECURE=true`. Vercel and Railway hostnames on different registrable domains require
-`COOKIE_SAMESITE=none`; browsers require `Secure` for that mode and may restrict third-party
-cookies. A custom frontend/API pair under the same registrable site is preferable where available.
+Local defaults are `COOKIE_SECURE=false` and `COOKIE_SAMESITE=lax`. HTTPS production sets
+`COOKIE_SECURE=true`. Use frontend and API custom domains under one registrable domain, such as
+`news.example.com` and `api.example.com`, and keep `COOKIE_SAMESITE=lax`. The cookie stays host-only
+on the API domain. The frontend still needs `credentials: include`, an exact CORS allowlist, and the
+session-bound CSRF token.
+
+Separate Vercel default domains and many preview domains are cross-site. `SameSite=None; Secure`
+does not make sign-in reliable in browsers that block third-party cookies. Configure same-site
+preview domains or a same-origin API proxy before depending on preview authentication.
 `VITE_CSRF_COOKIE_NAME` must match backend `CSRF_COOKIE_NAME` if the name is changed.
 
 ## Authorization and old credentials
@@ -60,10 +68,11 @@ guessing of historical ownership.
 
 ## Limitations and future work
 
-The rate limiter is in-memory and therefore per process; a horizontally scaled deployment needs a
-shared limiter or gateway control. There is no email provider, so account recovery and verification
-are not simulated. A production identity review should decide email verification, recovery, session
-management UI, and retention policy before public launch.
+The rate limiter is in-memory and therefore per process. Serverless instances do not share its
+counters, so use an edge rate-limit rule or a shared limiter before public launch. There is no email
+provider, so account recovery and verification are not simulated. A production identity review
+should decide email verification, recovery, session management UI, and retention policy before
+public launch.
 
 The schema migration and backend tests cover SQLite. PostgreSQL migration execution requires an
 available PostgreSQL service and remains a deployment validation item.

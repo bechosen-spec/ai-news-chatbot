@@ -8,7 +8,9 @@ from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
 
-def create_database_engine(database_url: str) -> Engine:
+def create_database_engine(
+    database_url: str, *, pool_size: int = 1, max_overflow: int = 0
+) -> Engine:
     options: dict = {"pool_pre_ping": True}
     if database_url == "sqlite://":
         options.update(
@@ -17,6 +19,8 @@ def create_database_engine(database_url: str) -> Engine:
         )
     elif database_url.startswith("sqlite:"):
         options["connect_args"] = {"check_same_thread": False}
+    else:
+        options.update(pool_size=pool_size, max_overflow=max_overflow, pool_recycle=300)
     return create_engine(database_url, **options)
 
 

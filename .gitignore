@@ -242,3 +242,5 @@ frontend/*.tsbuildinfo
 # The generic Python virtualenv ignore also matches TypeScript's source lib directory.
 !frontend/src/lib/
 !frontend/src/lib/**
+.vercel
+_uv/

@@ -22,7 +22,7 @@ as the CI result of record after branch push.
 
 ## Results for this working tree
 
-- Backend: **33 passed** with one third-party Starlette/AnyIO deprecation warning. `ruff check .`,
+- Backend: **36 passed** with one third-party Starlette/AnyIO deprecation warning. `ruff check .`,
   `ruff format --check .`, and `git diff --check` pass for the final tree.
 - Frontend: TypeScript check, ESLint, Prettier, and Vite production build pass. Vitest reports **9
   tests passed**. The built app is about 231 kB JavaScript and 22 kB CSS before gzip.
@@ -39,6 +39,14 @@ as the CI result of record after branch push.
 - Alembic upgrade and downgrade passed against a temporary SQLite database. PostgreSQL was not
   available. No live OpenAI request, Railway deployment, Vercel deployment, or GitHub Actions run
   was performed in this working tree.
+- Vercel CLI 68.6.0 completed a local Preview standalone build for Python 3.13 on x86_64 Linux.
+  The function output was 230,686,260 bytes on disk and contains the selected model, metadata, and
+  runtime dependency set. Vercel logged a 270.00 MB pre-optimization bundle and completed its
+  dependency optimization. No deployed function was invoked, so cold-start time and peak memory
+  remain unverified. A local macOS process importing FastAPI and loading the SVM model for
+  classification peaked at 186,613,760 bytes RSS. This is not a Vercel measurement. The generated
+  Vercel output uses the committed `uv.lock` to support runtime dependency installation on cold
+  starts.
 - A separate local-app smoke used the actual migrated `ai_news.db` (it was absent before this
   task, so no prior records were overwritten). The first bounded RSS attempt hit sandbox DNS and
   recorded a partial ingestion run. After network permission, the same official Punch RSS command

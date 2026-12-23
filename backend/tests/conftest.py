@@ -41,6 +41,7 @@ def client(tmp_path):
             model_metadata_path=metadata_path,
             database_url="sqlite://",
             admin_api_key="test-admin-key",
+            cron_secret="test-cron-secret",
             auth_rate_limit=10,
         )
     )
