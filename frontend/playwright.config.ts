@@ -11,7 +11,7 @@ export default defineConfig({
   webServer: [
     {
       command:
-        "../.venv/bin/uvicorn backend.tests.e2e_app:app --app-dir .. --host 127.0.0.1 --port 8765",
+        "if [ -x ../.venv/bin/python ]; then ../.venv/bin/python -m uvicorn backend.tests.e2e_app:app --app-dir .. --host 127.0.0.1 --port 8765; else python -m uvicorn backend.tests.e2e_app:app --app-dir .. --host 127.0.0.1 --port 8765; fi",
       url: "http://127.0.0.1:8765/health",
       reuseExistingServer: true,
     },
