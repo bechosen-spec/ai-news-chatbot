@@ -238,3 +238,7 @@ frontend/dist/
 frontend/test-results/
 frontend/playwright-report/
 frontend/*.tsbuildinfo
+
+# The generic Python virtualenv ignore also matches TypeScript's source lib directory.
+!frontend/src/lib/
+!frontend/src/lib/**
