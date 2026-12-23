@@ -1,10 +1,9 @@
-# Frontend integration (Phase 2)
+# Frontend
 
-The planned client is React + TypeScript + Tailwind CSS, deployed on Vercel. Phase 1 intentionally
-contains no production UI. Configure `VITE_API_BASE_URL` with the deployed FastAPI origin and keep
-all API calls in typed service modules. Authentication will require a provider decision, secure
-token storage, backend authorization, and separate user/admin permissions before implementation.
+The Phase 2C React application lives here. From this directory, run `npm ci` and `npm run dev` to
+start Vite at `http://localhost:5173`. Set `VITE_API_BASE_URL` in `.env` when the FastAPI server is
+not at `http://localhost:8000`; `VITE_CSRF_COOKIE_NAME` should match the backend setting.
 
-Local development will use `http://localhost:8000`; production CORS must list the exact Vercel
-origin. The generated OpenAPI schema at `/openapi.json` is the source of truth for client types.
-
+See [the main README](../README.md) for local backend setup and
+[the frontend guide](../docs/phase_2c_frontend.md) for routes, checks, API integration, and voice
+behavior. The Vercel SPA rewrite is configured in `vercel.json`.

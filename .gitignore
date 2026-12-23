@@ -231,3 +231,10 @@ ml/data/processed/*
 # Locally generated, non-selected model candidates.
 ml/artifacts/*.joblib
 !ml/artifacts/selected_model.joblib
+
+# Frontend build and test output
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+frontend/*.tsbuildinfo
