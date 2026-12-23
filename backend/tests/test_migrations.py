@@ -20,6 +20,8 @@ def test_migration_upgrade_and_downgrade(tmp_path, monkeypatch):
     retrieval_columns = {column["name"] for column in inspector.get_columns("retrieval_metadata")}
     assert {"owner_subject", "updated_at", "deleted_at"} <= conversation_columns
     assert {"term_frequencies", "document_length"} <= retrieval_columns
+    assert "auth_sessions" in tables
+    assert "last_login_at" in {column["name"] for column in inspector.get_columns("users")}
     command.downgrade(config, "base")
     remaining = set(inspect(create_engine(f"sqlite:///{database}")).get_table_names())
     assert not ({"users", "news_articles"} & remaining)

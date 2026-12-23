@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "backend/app/main.py": {
+      "includeFiles": "ml/artifacts/{selected_model.joblib,model_metadata.json}",
+      "excludeFiles": "{.github/**,ai_news.db,backend/scripts/**,backend/tests/**,docs/**,frontend/**,ml/artifacts/random_forest_pipeline.joblib,ml/artifacts/svm_pipeline.joblib,ml/data/**,ml/results/**,ml/scripts/**,tests/**}",
+      "maxDuration": 300
+    }
+  },
+  "crons": [{ "path": "/api/v1/cron/ingest", "schedule": "0 5 * * *" }]
+}

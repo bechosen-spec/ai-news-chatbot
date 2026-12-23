@@ -7,12 +7,8 @@ from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
-from backend.app.api.dependencies.chat_auth import (
-    ChatPrincipal,
-    configured_subjects,
-    require_chat_principal,
-)
-from backend.app.db.models import ChatConversation, ChatMessage, RetrievalMetadata
+from backend.app.api.dependencies.chat_auth import ChatPrincipal, require_chat_principal
+from backend.app.db.models import ChatConversation, ChatMessage, NewsArticle, RetrievalMetadata
 from backend.app.db.session import get_db
 from backend.app.schemas.chat import (
     ChatHealthResponse,
@@ -76,7 +72,7 @@ def chat_health(request: Request, session: DBSession) -> ChatHealthResponse:
         status="ok" if provider.configured else "degraded",
         provider=provider.name,
         provider_configured=provider.configured,
-        authentication_configured=bool(configured_subjects(request)),
+        authentication_configured=True,
         indexed_articles=indexed,
     )
 
@@ -104,6 +100,7 @@ async def chat(
     else:
         conversation = ChatConversation(
             owner_subject=principal.subject,
+            user_id=principal.user_id,
             title=payload.question.strip()[:250],
         )
         session.add(conversation)
@@ -115,6 +112,15 @@ async def chat(
         (message.content for message in reversed(ordered_messages) if message.role == "user"), None
     )
     retrieval_query = payload.question
+    if payload.article_id:
+        article = session.scalar(
+            select(NewsArticle).where(
+                NewsArticle.id == payload.article_id, NewsArticle.deleted_at.is_(None)
+            )
+        )
+        if article is None:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, detail="Article not found")
+        retrieval_query = f"{article.title} {payload.question}"
     if previous_user_question and len(normalize_tokens(payload.question)) <= 3:
         retrieval_query = f"{previous_user_question} {payload.question}"
     user_message = ChatMessage(
@@ -134,6 +140,7 @@ async def chat(
         source=payload.source,
         published_after=payload.published_after,
         published_before=payload.published_before,
+        pinned_article_id=payload.article_id,
     )
     service = RAGService(request.app.state.llm_provider, settings)
     try:
@@ -209,7 +216,18 @@ def get_conversation(
         title=conversation.title,
         created_at=conversation.created_at,
         updated_at=conversation.updated_at,
-        messages=[MessageResponse.model_validate(item, from_attributes=True) for item in messages],
+        messages=[
+            MessageResponse(
+                id=item.id,
+                role=item.role,
+                content=item.content,
+                citations=item.citations,
+                status=item.status,
+                created_at=item.created_at,
+                limitations=(item.message_metadata or {}).get("limitations", []),
+            )
+            for item in messages
+        ],
     )
 
 

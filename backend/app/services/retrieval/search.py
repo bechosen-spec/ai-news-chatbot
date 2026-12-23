@@ -103,6 +103,7 @@ class Retriever:
         published_after: datetime | None = None,
         published_before: datetime | None = None,
         baseline: bool = False,
+        pinned_article_id: str | None = None,
     ) -> RetrievalResult:
         terms = list(dict.fromkeys(normalize_tokens(query)))
         if not terms:
@@ -166,6 +167,28 @@ class Retriever:
         seen_hashes: set[str] = set()
         source_counts: dict[str, int] = {}
         remaining = scored.copy()
+        if pinned_article_id:
+            pinned = next(
+                (
+                    (score, article)
+                    for score, article in remaining
+                    if article.id == pinned_article_id
+                ),
+                None,
+            )
+            if pinned is None:
+                pinned_article = next(
+                    (article for article in candidates if article.id == pinned_article_id), None
+                )
+                if pinned_article is not None:
+                    pinned = (0.000001, pinned_article)
+            if pinned is not None:
+                selected.append(pinned)
+                if pinned in remaining:
+                    remaining.remove(pinned)
+                seen_urls.add(pinned[1].original_url)
+                seen_hashes.add(pinned[1].content_hash)
+                source_counts[pinned[1].source_id] = 1
         while remaining and len(selected) < limit:
             reranked = [
                 (score / (1 + 0.35 * source_counts.get(article.source_id, 0)), score, article)

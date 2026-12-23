@@ -1,0 +1,5 @@
+-r requirements.txt
+-r ml/requirements.txt
+Pillow==13.0.0
+pytest==8.4.2
+ruff==0.14.3
