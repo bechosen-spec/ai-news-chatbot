@@ -1,0 +1,18 @@
+sequenceDiagram
+participant B as Browser
+participant A as FastAPI chat
+participant R as Retriever
+participant D as PostgreSQL
+participant L as LLM provider
+participant V as Citation validator
+B->>A: Ask question with session
+A->>D: Load conversation and history
+A->>R: Search bounded candidate set
+R->>D: Read indexed metadata
+D-->>R: Candidate stories
+R-->>A: Ranked evidence and limits
+A->>L: Structured prompt with evidence
+L-->>V: Answer and citation IDs
+V-->>A: Valid IDs or rejection
+A->>D: Persist message and citations
+A-->>B: Answer and limitations

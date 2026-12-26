@@ -1,0 +1,305 @@
+{
+  "observed_at": "2026-12-26T09:19:34.044Z",
+  "browser": "Google Chrome via Playwright; clean unauthenticated context",
+  "results": [
+    {
+      "name": "01-homepage",
+      "status": 200,
+      "url": "https://www.ai-news-chatbot-frontend.app/",
+      "title": "Naija Newsroom AI",
+      "h1": "Follow the news. Ask better questions.",
+      "cards": 7,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "viewport": {
+        "width": 1440,
+        "height": 850
+      },
+      "resources": [
+        {
+          "url": "[site]/assets/index-YOC4C03d.css",
+          "status": 200,
+          "type": "stylesheet"
+        },
+        {
+          "url": "[site]/assets/index-CQ2ODZeF.js",
+          "status": 200,
+          "type": "script"
+        },
+        {
+          "url": "[site]/api/v1/auth/me",
+          "status": 401,
+          "type": "fetch"
+        },
+        {
+          "url": "[site]/api/v1/news?page_size=7",
+          "status": 200,
+          "type": "fetch"
+        }
+      ],
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ],
+      "runtime_exceptions": []
+    },
+    {
+      "name": "02-news-listing",
+      "status": 200,
+      "url": "https://www.ai-news-chatbot-frontend.app/news",
+      "title": "Naija Newsroom AI",
+      "h1": "Browse the latest stories",
+      "cards": 20,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "viewport": {
+        "width": 1440,
+        "height": 850
+      },
+      "resources": [
+        {
+          "url": "[site]/assets/index-YOC4C03d.css",
+          "status": 200,
+          "type": "stylesheet"
+        },
+        {
+          "url": "[site]/assets/index-CQ2ODZeF.js",
+          "status": 200,
+          "type": "script"
+        },
+        {
+          "url": "[site]/api/v1/news/categories",
+          "status": 200,
+          "type": "fetch"
+        },
+        {
+          "url": "[site]/api/v1/news/sources",
+          "status": 200,
+          "type": "fetch"
+        },
+        {
+          "url": "[site]/api/v1/news?",
+          "status": 200,
+          "type": "fetch"
+        }
+      ],
+      "errors": [],
+      "runtime_exceptions": []
+    },
+    {
+      "name": "03-article-detail",
+      "status": 200,
+      "url": "https://www.ai-news-chatbot-frontend.app/news/39b3cb47-ebf9-4d57-bc0f-02d2494bec38",
+      "title": "Naija Newsroom AI",
+      "h1": "Women who redefined Nigerian sports in 2026",
+      "cards": 0,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "viewport": {
+        "width": 1440,
+        "height": 720
+      },
+      "resources": [
+        {
+          "url": "[site]/assets/index-YOC4C03d.css",
+          "status": 200,
+          "type": "stylesheet"
+        },
+        {
+          "url": "[site]/assets/index-CQ2ODZeF.js",
+          "status": 200,
+          "type": "script"
+        },
+        {
+          "url": "[site]/api/v1/news/39b3cb47-ebf9-4d57-bc0f-02d2494bec38",
+          "status": 200,
+          "type": "fetch"
+        }
+      ],
+      "errors": [],
+      "runtime_exceptions": []
+    },
+    {
+      "name": "04-login",
+      "status": 200,
+      "url": "https://www.ai-news-chatbot-frontend.app/login",
+      "title": "Naija Newsroom AI",
+      "h1": "Welcome back",
+      "cards": 0,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "viewport": {
+        "width": 1440,
+        "height": 850
+      },
+      "resources": [
+        {
+          "url": "[site]/assets/index-YOC4C03d.css",
+          "status": 200,
+          "type": "stylesheet"
+        },
+        {
+          "url": "[site]/assets/index-CQ2ODZeF.js",
+          "status": 200,
+          "type": "script"
+        },
+        {
+          "url": "[site]/api/v1/auth/me",
+          "status": 401,
+          "type": "fetch"
+        }
+      ],
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ],
+      "runtime_exceptions": []
+    },
+    {
+      "name": "05-registration",
+      "status": 200,
+      "url": "https://www.ai-news-chatbot-frontend.app/register",
+      "title": "Naija Newsroom AI",
+      "h1": "Create your account",
+      "cards": 0,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "viewport": {
+        "width": 1440,
+        "height": 850
+      },
+      "resources": [
+        {
+          "url": "[site]/assets/index-YOC4C03d.css",
+          "status": 200,
+          "type": "stylesheet"
+        },
+        {
+          "url": "[site]/assets/index-CQ2ODZeF.js",
+          "status": 200,
+          "type": "script"
+        },
+        {
+          "url": "[site]/api/v1/auth/me",
+          "status": 401,
+          "type": "fetch"
+        }
+      ],
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ],
+      "runtime_exceptions": []
+    },
+    {
+      "name": "06-chat-access-gate",
+      "status": 200,
+      "url": "https://www.ai-news-chatbot-frontend.app/login",
+      "title": "Naija Newsroom AI",
+      "h1": "Welcome back",
+      "cards": 0,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "viewport": {
+        "width": 1440,
+        "height": 850
+      },
+      "resources": [
+        {
+          "url": "[site]/assets/index-YOC4C03d.css",
+          "status": 200,
+          "type": "stylesheet"
+        },
+        {
+          "url": "[site]/assets/index-CQ2ODZeF.js",
+          "status": 200,
+          "type": "script"
+        },
+        {
+          "url": "[site]/api/v1/auth/me",
+          "status": 401,
+          "type": "fetch"
+        }
+      ],
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ],
+      "runtime_exceptions": []
+    },
+    {
+      "name": "07-admin-access-gate",
+      "status": 200,
+      "url": "https://www.ai-news-chatbot-frontend.app/login",
+      "title": "Naija Newsroom AI",
+      "h1": "Welcome back",
+      "cards": 0,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "viewport": {
+        "width": 1440,
+        "height": 850
+      },
+      "resources": [
+        {
+          "url": "[site]/assets/index-YOC4C03d.css",
+          "status": 200,
+          "type": "stylesheet"
+        },
+        {
+          "url": "[site]/assets/index-CQ2ODZeF.js",
+          "status": 200,
+          "type": "script"
+        },
+        {
+          "url": "[site]/api/v1/auth/me",
+          "status": 401,
+          "type": "fetch"
+        }
+      ],
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ],
+      "runtime_exceptions": []
+    },
+    {
+      "name": "08-homepage-mobile",
+      "status": 200,
+      "url": "https://www.ai-news-chatbot-frontend.app/",
+      "title": "Naija Newsroom AI",
+      "h1": "Follow the news. Ask better questions.",
+      "cards": 7,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "resources": [
+        {
+          "url": "[site]/assets/index-YOC4C03d.css",
+          "status": 200,
+          "type": "stylesheet"
+        },
+        {
+          "url": "[site]/assets/index-CQ2ODZeF.js",
+          "status": 200,
+          "type": "script"
+        },
+        {
+          "url": "[site]/api/v1/news?page_size=7",
+          "status": 200,
+          "type": "fetch"
+        },
+        {
+          "url": "[site]/api/v1/auth/me",
+          "status": 401,
+          "type": "fetch"
+        }
+      ],
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ],
+      "runtime_exceptions": []
+    }
+  ],
+  "notes": [
+    "Console 401 messages are signed-out GET /api/v1/auth/me probes and are expected. No JavaScript page exceptions were observed."
+  ]
+}

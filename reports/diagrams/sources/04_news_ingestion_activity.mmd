@@ -1,0 +1,9 @@
+flowchart TD
+start((Start)) --> A[Receive cron or administrator request]
+A --> B{Secret or role valid?}
+B -->|No| R[Reject request]
+B -->|Yes| C[Fetch bounded RSS feed]
+C --> D[Normalize and deduplicate metadata]
+D --> E[Classify title and excerpt with SVM]
+E --> F[Persist article, retrieval index and run]
+F --> end((End))

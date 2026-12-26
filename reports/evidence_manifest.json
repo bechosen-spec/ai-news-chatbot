@@ -1,0 +1,147 @@
+{
+  "report_date": "2026-12-26",
+  "repository": "bechosen-spec/ai-news-chatbot",
+  "verified_source_revision": "314917f3b2eb7059c742b46f4d859e6552d9b7ca",
+  "working_tree_before_report": "clean main synchronized with origin/main",
+  "scope": "Read-only review and report generation. No production deployment, database mutation, account creation, ingestion, or provider API call was performed.",
+  "repository_evidence": [
+    {
+      "id": "E1",
+      "claim": "React and route architecture",
+      "source": "frontend/src/App.tsx; frontend/src/pages; frontend/src/components; frontend/package.json"
+    },
+    {
+      "id": "E2",
+      "claim": "FastAPI route inventory",
+      "source": "backend/app/main.py; backend/app/api/routes/*.py"
+    },
+    {
+      "id": "E4",
+      "claim": "Cookies, session storage, CSRF, origin checks, and local rate limiter",
+      "source": "backend/app/services/auth.py; backend/app/api/routes/auth.py; backend/app/core/config.py; frontend/src/lib/api.ts"
+    },
+    {
+      "id": "E5",
+      "claim": "Function packaging, runtime duration, cron path, and same-origin proxy",
+      "source": "vercel.json; frontend/vercel.json; pyproject.toml; backend/.env.example; frontend/.env.example"
+    },
+    {
+      "id": "E6",
+      "claim": "Dataset provenance, cleaning, partitions, and class counts",
+      "source": "ml/results/reports/dataset_summary.json; ml/data/README.md; docs/dataset_report.md; reports/evidence/dataset_length_summary.json (aggregate bins and summary statistics, no article text)"
+    },
+    {
+      "id": "E7",
+      "claim": "Selected classifier parameters and model identity",
+      "source": "ml/artifacts/model_metadata.json; ml/artifacts/selected_model.joblib; ml/scripts/train_models.py"
+    },
+    {
+      "id": "E8",
+      "claim": "Linear SVM test metrics, confusion matrix, and class report",
+      "source": "ml/results/metrics/svm_metrics.json; ml/results/metrics/classification_reports/svm_classification_report.csv; ml/results/figures/svm_confusion_matrix.png"
+    },
+    {
+      "id": "E9",
+      "claim": "Random Forest comparison, confusion matrix, and class report",
+      "source": "ml/results/metrics/random_forest_metrics.json; ml/results/metrics/classification_reports/random_forest_classification_report.csv; ml/results/figures/rf_confusion_matrix.png"
+    },
+    {
+      "id": "E10",
+      "claim": "Validation-based selection and experiment provenance",
+      "source": "ml/results/reports/experiment_manifest.json; ml/results/reports/model_selection.md; ml/results/metrics/model_comparison.csv"
+    },
+    {
+      "id": "E11",
+      "claim": "Retrieval evaluation results and limitations",
+      "source": "ml/results/rag/retrieval_metrics.json; ml/results/rag/retrieval_queries.csv; ml/results/figures/retrieval_comparison.png"
+    },
+    {
+      "id": "E12",
+      "claim": "RAG provider schema, bounded retries, evidence checks, and citation validation",
+      "source": "backend/app/services/llm/openai.py; backend/app/services/rag/service.py; backend/app/services/rag/citations.py; backend/app/services/retrieval/search.py"
+    },
+    {
+      "id": "E13",
+      "claim": "Actual backend, frontend, and browser test results from this report build",
+      "source": "Appendix G; test command output recorded in report session"
+    },
+    {
+      "id": "E14",
+      "claim": "Production public route, asset, API, and mobile viewport evidence",
+      "source": "reports/production_evidence/production_browser_check.json; reports/production_evidence/screenshots/*.jpg"
+    },
+    {
+      "id": "E15",
+      "claim": "Historical production schema revision and object counts",
+      "source": "docs/deployment_plan.md, Production migration verification paragraph; not re-queried in this report"
+    },
+    {
+      "id": "E16",
+      "claim": "Current Vercel project domains and deployment details",
+      "source": "Read-only Vercel dashboard domain/deployment/resource views on 2026-12-26; summary recorded in Appendix H"
+    },
+    {
+      "id": "E17",
+      "claim": "Authenticated production conversation was visibly present",
+      "source": "Read-only signed-in Chrome session; question, answer, citation card and single-source limitation observed; no provider trace inspected; screenshot withheld to avoid account identity disclosure"
+    },
+    {
+      "id": "E18",
+      "claim": "Supporting copies of non-sensitive metrics, plots, retrieval records, model metadata, and test outcomes",
+      "source": "reports/evidence/; original records remain under ml/results and ml/artifacts"
+    },
+    {
+      "id": "E19",
+      "claim": "Field-level database dictionary and indexes derived from repository SQLAlchemy metadata",
+      "source": "reports/evidence/database_dictionary.csv; reports/evidence/database_indexes.csv; reports/evidence/database_schema_metadata.json; generated without a database connection"
+    },
+    {
+      "id": "E3",
+      "claim": "Application database model and migration chain. SQLAlchemy metadata has 16 application tables and 131 columns, with index details in the generated supporting dictionary. Historical production object counts are separately labelled and were not re-queried.",
+      "source": "backend/app/db/models.py; backend/alembic/versions/0001_phase1_schema.py through 0004_application_auth.py; reports/evidence/database_schema_metadata.json"
+    }
+  ],
+  "test_results": {
+    "backend_pytest": "39 passed",
+    "ruff_check": "passed",
+    "ruff_format_check": "112 files already formatted",
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "frontend_format_check": "passed",
+    "vitest": "9 passed",
+    "vite_build": "passed",
+    "playwright": "2 passed; first sandboxed attempt could not bind loopback, then rerun with local-network permission"
+  },
+  "production_observations": {
+    "frontend_apex": "HTTP 308 redirect to www.ai-news-chatbot-frontend.app",
+    "frontend_www": "HTTP 200 in clean Chrome; React UI and public news cards rendered",
+    "assets": "Vite CSS and JavaScript HTTP 200",
+    "public_api": "News, source, category, and article detail requests HTTP 200 through same-origin proxy",
+    "signed_out_auth_probe": "GET /api/v1/auth/me returned 401, expected for a clean unauthenticated context",
+    "mobile_emulation": "390x844 CSS viewport; scrollWidth=clientWidth=390",
+    "chat_and_admin": "Both routes redirected signed-out context to login",
+    "backend_direct_url": "Not independently probed by clean browser in this report; backend API was exercised through frontend proxy",
+    "vercel_request_logs": "Not inspected in this report",
+    "current_firewall_and_deployment_protection_settings": "Not independently re-opened; public custom domain rendered without an interstitial during capture",
+    "database": "No database connection or query performed",
+    "phone_route": "Not tested",
+    "article_detail": "Direct route rendered HTTP 200; article API, CSS, and JavaScript returned HTTP 200; no runtime page exception observed."
+  },
+  "privacy": "No credentials, private database URLs, or authenticated user identifiers are included. The logged-in production chat screenshot is omitted because account identity was visible.",
+  "document_statistics": {
+    "primary_report_pages": 55,
+    "executive_summary_pages": 3,
+    "standalone_ml_appendix_pages": 8,
+    "chapters": 10,
+    "appendices": 10,
+    "main_numbered_figures": 25,
+    "main_numbered_tables": 26,
+    "editable_system_diagrams": 19,
+    "uml_style_diagrams": 12,
+    "standalone_ml_figures": 11,
+    "appendix_confusion_matrix_figures": 2,
+    "production_screenshots": 8,
+    "primary_report_total_visual_items": 54,
+    "references": 18
+  }
+}

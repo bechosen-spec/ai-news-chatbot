@@ -1,0 +1,10 @@
+flowchart LR
+Reader --> P1[Identity and session]
+Reader --> P2[News API]
+Reader --> P5[Retrieval and chat]
+Admin --> P6[Administration and audit]
+P3[Ingestion] --> D2[(Articles and sources)]
+P4[Classifier] --> D3[(Predictions and retrieval metadata)]
+P5 --> D4[(Chats)]
+P6 --> D4
+P1 --> D1[(Users and sessions)]

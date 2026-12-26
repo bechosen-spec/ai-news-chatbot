@@ -1,0 +1,16 @@
+sequenceDiagram
+participant R as RAG service
+participant L as LLM adapter
+participant E as Retrieved evidence
+participant V as Citation validator
+participant D as Chat store
+R->>L: Send strict schema and evidence
+L-->>R: Structured response or error
+R->>V: Candidate answer and citation IDs
+E->>V: Allowlist of retrieved IDs
+V-->>R: Valid or rejected result
+alt valid
+R->>D: Persist answer with selected citations
+else invalid
+R->>D: Persist safe failure state without answer
+end

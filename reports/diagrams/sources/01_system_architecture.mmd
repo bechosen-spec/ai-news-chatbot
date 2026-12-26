@@ -1,0 +1,7 @@
+flowchart LR
+Browser[React browser] -->|same-origin /api| Vercel[Vercel frontend and proxy]
+Vercel -->|rewrite| API[FastAPI Python function]
+API --> DB[(Neon PostgreSQL)]
+API --> ML[Packaged TF-IDF LinearSVC]
+API --> RSS[Punch RSS on scheduled or admin request]
+API -. optional .-> LLM[OpenAI Responses API]

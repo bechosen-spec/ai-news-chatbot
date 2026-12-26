@@ -1,0 +1,8 @@
+flowchart LR
+UI[React pages and components] --> Client[API client and auth context]
+Client --> Routers[FastAPI routes and dependencies]
+Routers --> Services[ML, news, ingestion, auth, RAG services]
+Services --> Models[SQLAlchemy models]
+Models --> DB[(PostgreSQL)]
+Services --> Model[Serialized TF-IDF SVM]
+Services -. optional .-> Provider[OpenAI Responses adapter]

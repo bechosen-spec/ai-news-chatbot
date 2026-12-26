@@ -1,0 +1,8 @@
+erDiagram
+users ||--o{ user_roles : assigns
+roles ||--o{ user_roles : includes
+users ||--o{ auth_sessions : owns
+data_sources ||--o{ news_articles : publishes
+news_articles ||--o{ classification_predictions : classified_as
+users ||--o{ chat_conversations : owns
+chat_conversations ||--o{ chat_messages : contains

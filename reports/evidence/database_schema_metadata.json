@@ -1,0 +1,123 @@
+{
+  "source": "backend/app/db/models.py SQLAlchemy metadata",
+  "scope": "repository schema metadata only; no database connection or production query",
+  "application_tables": 16,
+  "columns": 131,
+  "explicit_index_objects": 37,
+  "foreign_key_constraints": 15,
+  "unique_constraint_objects_including_unique_columns": 13,
+  "per_table": [
+    {
+      "table": "administrative_audit_logs",
+      "column_count": 7,
+      "index_count": 4,
+      "foreign_key_constraint_count": 0,
+      "unique_constraint_count": 0
+    },
+    {
+      "table": "article_categories",
+      "column_count": 3,
+      "index_count": 1,
+      "foreign_key_constraint_count": 0,
+      "unique_constraint_count": 1
+    },
+    {
+      "table": "auth_sessions",
+      "column_count": 10,
+      "index_count": 4,
+      "foreign_key_constraint_count": 1,
+      "unique_constraint_count": 1
+    },
+    {
+      "table": "chat_conversations",
+      "column_count": 7,
+      "index_count": 3,
+      "foreign_key_constraint_count": 1,
+      "unique_constraint_count": 0
+    },
+    {
+      "table": "chat_messages",
+      "column_count": 8,
+      "index_count": 1,
+      "foreign_key_constraint_count": 1,
+      "unique_constraint_count": 0
+    },
+    {
+      "table": "classification_predictions",
+      "column_count": 14,
+      "index_count": 5,
+      "foreign_key_constraint_count": 1,
+      "unique_constraint_count": 0
+    },
+    {
+      "table": "data_sources",
+      "column_count": 11,
+      "index_count": 2,
+      "foreign_key_constraint_count": 0,
+      "unique_constraint_count": 3
+    },
+    {
+      "table": "ingestion_failures",
+      "column_count": 7,
+      "index_count": 1,
+      "foreign_key_constraint_count": 1,
+      "unique_constraint_count": 0
+    },
+    {
+      "table": "ingestion_runs",
+      "column_count": 10,
+      "index_count": 3,
+      "foreign_key_constraint_count": 1,
+      "unique_constraint_count": 0
+    },
+    {
+      "table": "news_articles",
+      "column_count": 19,
+      "index_count": 6,
+      "foreign_key_constraint_count": 3,
+      "unique_constraint_count": 3
+    },
+    {
+      "table": "retrieval_metadata",
+      "column_count": 8,
+      "index_count": 2,
+      "foreign_key_constraint_count": 1,
+      "unique_constraint_count": 1
+    },
+    {
+      "table": "roles",
+      "column_count": 3,
+      "index_count": 1,
+      "foreign_key_constraint_count": 0,
+      "unique_constraint_count": 1
+    },
+    {
+      "table": "user_feedback",
+      "column_count": 7,
+      "index_count": 2,
+      "foreign_key_constraint_count": 2,
+      "unique_constraint_count": 1
+    },
+    {
+      "table": "user_preferences",
+      "column_count": 7,
+      "index_count": 1,
+      "foreign_key_constraint_count": 1,
+      "unique_constraint_count": 1
+    },
+    {
+      "table": "user_roles",
+      "column_count": 2,
+      "index_count": 0,
+      "foreign_key_constraint_count": 2,
+      "unique_constraint_count": 0
+    },
+    {
+      "table": "users",
+      "column_count": 8,
+      "index_count": 1,
+      "foreign_key_constraint_count": 0,
+      "unique_constraint_count": 1
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "source": "ml/data/processed/train.csv, validation.csv, test.csv",
+  "count": 2090,
+  "word_count_method": "Whitespace-separated tokens in the saved cleaned article text",
+  "summary": {
+    "min": 90,
+    "median": 334.5,
+    "mean": 389.39712918660285,
+    "p95": 741.0999999999999,
+    "max": 4492
+  },
+  "histogram_bins": [
+    {
+      "label": "\u2264150",
+      "count": 60
+    },
+    {
+      "label": "151\u2013250",
+      "count": 479
+    },
+    {
+      "label": "251\u2013350",
+      "count": 574
+    },
+    {
+      "label": "351\u2013500",
+      "count": 522
+    },
+    {
+      "label": "501\u2013750",
+      "count": 356
+    },
+    {
+      "label": "751\u20131,000",
+      "count": 75
+    },
+    {
+      "label": "1,001\u20131,500",
+      "count": 15
+    },
+    {
+      "label": "1,501\u20133,000",
+      "count": 5
+    },
+    {
+      "label": ">3,000",
+      "count": 4
+    }
+  ],
+  "note": "Aggregated counts only. No article text is included."
+}

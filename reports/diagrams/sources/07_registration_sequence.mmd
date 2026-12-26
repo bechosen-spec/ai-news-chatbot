@@ -1,0 +1,14 @@
+sequenceDiagram
+participant B as Browser
+participant R as React
+participant P as Vercel rewrite
+participant A as FastAPI auth
+participant D as PostgreSQL
+B->>R: Submit registration and CSRF token
+R->>P: POST same-origin /api/v1/auth/register
+P->>A: Forward request
+A->>D: Create user and session
+D-->>A: Created rows
+A-->>P: Profile, session cookie, CSRF token
+P-->>R: Same-origin response
+R-->>B: Signed-in state

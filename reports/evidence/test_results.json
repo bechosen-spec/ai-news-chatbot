@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-26",
+  "repository": "bechosen-spec/ai-news-chatbot",
+  "revision": "314917f3b2eb7059c742b46f4d859e6552d9b7ca",
+  "results": [
+    {
+      "command": ".venv/bin/python -m pytest -q",
+      "result": "39 passed",
+      "note": "1 Starlette/AnyIO deprecation warning"
+    },
+    {
+      "command": "ruff check .",
+      "result": "passed"
+    },
+    {
+      "command": "ruff format --check .",
+      "result": "112 files already formatted"
+    },
+    {
+      "command": "cd frontend && npm run typecheck",
+      "result": "passed"
+    },
+    {
+      "command": "cd frontend && npm run lint",
+      "result": "passed"
+    },
+    {
+      "command": "cd frontend && npm run format:check",
+      "result": "passed"
+    },
+    {
+      "command": "cd frontend && npm test -- --reporter=dot",
+      "result": "9 passed"
+    },
+    {
+      "command": "cd frontend && npm run build",
+      "result": "passed"
+    },
+    {
+      "command": "cd frontend && npm run test:e2e",
+      "result": "2 passed in 12.2 seconds",
+      "note": "Rerun after sandbox loopback-bind restriction, using local FastAPI and Vite test services"
+    }
+  ],
+  "scope": "Source/tests only. No production DB write, ingestion, admin mutation, provider API call, deployment, or migration was performed."
+}

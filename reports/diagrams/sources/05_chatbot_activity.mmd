@@ -1,0 +1,10 @@
+flowchart TD
+start((Start)) --> A[Submit authenticated question]
+A --> B[Load bounded conversation history]
+B --> C[Retrieve and rank indexed stories]
+C --> D{Evidence available?}
+D -->|No| R[Return insufficient-evidence state]
+D -->|Yes| E[Call configured provider]
+E --> F[Validate citation identifiers]
+F --> G[Persist answer and citations]
+G --> end((End))

@@ -1,0 +1,10 @@
+flowchart LR
+A[SetFit BBC news 2225] --> B[Clean duplicates 2090]
+B --> C[Stratified 70/15/15 seed 42]
+C --> D[TF-IDF vectorizer]
+D --> E1[LinearSVC]
+D --> E2[Random Forest]
+E1 --> F[Select by validation macro F1]
+E2 --> F
+F --> G[Final held-out test]
+F --> H[Serialized selected SVM]

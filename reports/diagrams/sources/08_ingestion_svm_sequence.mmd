@@ -1,0 +1,16 @@
+sequenceDiagram
+participant S as Scheduler or admin
+participant C as Cron route
+participant I as Ingestion service
+participant F as RSS feed
+participant M as SVM service
+participant D as PostgreSQL
+S->>C: Trigger bounded ingestion
+C->>I: Authorize and cap limit at 50
+I->>F: Fetch publisher RSS
+F-->>I: Titles, URLs and excerpts
+I->>M: Classify title plus excerpt
+M-->>I: Category and decision scores
+I->>D: Insert article, prediction, index and run
+D-->>I: Persisted counts
+I-->>C: Completion and failure summary

@@ -1,0 +1,9 @@
+flowchart LR
+Q[Question and filters] --> N[Normalize terms]
+N --> C[Retrieve up to 500 active indexed stories]
+C --> R[BM25-style score, title bonus, freshness, diversity]
+R --> E[Select up to six evidence items]
+E --> L[Optional OpenAI Responses API]
+L --> V[Validate citation IDs]
+V -->|valid| A[Answer with links and limits]
+V -->|invalid| X[Suppress unsupported answer]

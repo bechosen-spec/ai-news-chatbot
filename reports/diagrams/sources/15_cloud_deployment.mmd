@@ -1,0 +1,7 @@
+flowchart LR
+B[Browser] -->|HTTPS| F[Vercel frontend production project]
+F -->|same-origin /api rewrite| A[Vercel Python FastAPI function]
+A --> D[(Neon PostgreSQL)]
+C[Vercel daily schedule 05:00 UTC] --> A
+A --> S[Punch RSS]
+A -. optional .-> O[OpenAI Responses API]

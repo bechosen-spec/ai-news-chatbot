@@ -1,0 +1,11 @@
+flowchart LR
+Reader --> A[Browse and filter news]
+Reader --> B[Read source excerpt]
+Reader --> C[Register or sign in]
+Reader --> D[Ask grounded question]
+Reader --> E[Manage account and conversation history]
+Administrator --> F[Correct category or soft-delete article]
+Administrator --> G[Review ingestion runs]
+Administrator --> H[Trigger bounded ingestion]
+Publisher_RSS --> H
+LLM_provider_optional --> D

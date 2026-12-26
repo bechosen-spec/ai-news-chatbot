@@ -1,0 +1,20 @@
+sequenceDiagram
+participant B as Browser
+participant R as React client
+participant P as Vercel rewrite
+participant A as FastAPI chat
+participant D as PostgreSQL
+B->>R: Open conversation history
+R->>P: GET same-origin conversations
+P->>A: Forward request with session cookie
+A->>D: Query conversations for owner
+D-->>A: Owned conversation list
+A-->>R: List response
+R-->>B: Render list
+B->>R: Select a conversation
+R->>P: GET conversation ID
+P->>A: Forward request with session cookie
+A->>D: Query owner-scoped turns and citations
+D-->>A: Ordered conversation messages
+A-->>R: Conversation detail
+R-->>B: Render history

@@ -1,0 +1,132 @@
+table,table_purpose,column,database_type,primary_key,foreign_key_target,nullable,unique_column,description
+administrative_audit_logs,Administrative action audit trail,id,VARCHAR(36),true,,false,false,Primary identifier for Administrative action audit trail.
+administrative_audit_logs,Administrative action audit trail,actor,VARCHAR(160),false,,false,false,Stored actor value for Administrative action audit trail.
+administrative_audit_logs,Administrative action audit trail,action,VARCHAR(120),false,,false,false,Stored action value for Administrative action audit trail.
+administrative_audit_logs,Administrative action audit trail,target_type,VARCHAR(80),false,,false,false,Stored target type value for Administrative action audit trail.
+administrative_audit_logs,Administrative action audit trail,target_id,VARCHAR(80),false,,true,false,Stored target id value for Administrative action audit trail.
+administrative_audit_logs,Administrative action audit trail,details,JSON,false,,true,false,Stored details value for Administrative action audit trail.
+administrative_audit_logs,Administrative action audit trail,created_at,DATETIME,false,,false,false,Timestamp field for created at.
+article_categories,Five-topic category catalog,id,VARCHAR(36),true,,false,false,Primary identifier for Five-topic category catalog.
+article_categories,Five-topic category catalog,slug,VARCHAR(80),false,,false,true,Stored slug value for Five-topic category catalog.
+article_categories,Five-topic category catalog,display_name,VARCHAR(120),false,,false,false,Stored display name value for Five-topic category catalog.
+auth_sessions,Opaque session and CSRF state,id,VARCHAR(36),true,,false,false,Primary identifier for Opaque session and CSRF state.
+auth_sessions,Opaque session and CSRF state,user_id,VARCHAR(36),false,users.id,false,false,References users.id.
+auth_sessions,Opaque session and CSRF state,token_hash,VARCHAR(64),false,,false,true,Stored hash value for token.
+auth_sessions,Opaque session and CSRF state,csrf_token,VARCHAR(64),false,,false,false,Stored csrf token value for Opaque session and CSRF state.
+auth_sessions,Opaque session and CSRF state,created_at,DATETIME,false,,false,false,Timestamp field for created at.
+auth_sessions,Opaque session and CSRF state,last_seen_at,DATETIME,false,,false,false,Timestamp field for last seen at.
+auth_sessions,Opaque session and CSRF state,expires_at,DATETIME,false,,false,false,Timestamp field for expires at.
+auth_sessions,Opaque session and CSRF state,revoked_at,DATETIME,false,,true,false,Timestamp field for revoked at.
+auth_sessions,Opaque session and CSRF state,user_agent,VARCHAR(500),false,,true,false,Stored user agent value for Opaque session and CSRF state.
+auth_sessions,Opaque session and CSRF state,ip_hash,VARCHAR(64),false,,true,false,Stored hash value for ip.
+chat_conversations,Persistent conversation ownership and metadata,id,VARCHAR(36),true,,false,false,Primary identifier for Persistent conversation ownership and metadata.
+chat_conversations,Persistent conversation ownership and metadata,user_id,VARCHAR(36),false,users.id,true,false,References users.id.
+chat_conversations,Persistent conversation ownership and metadata,owner_subject,VARCHAR(255),false,,true,false,Stored owner subject value for Persistent conversation ownership and metadata.
+chat_conversations,Persistent conversation ownership and metadata,title,VARCHAR(250),false,,true,false,Stored title value for Persistent conversation ownership and metadata.
+chat_conversations,Persistent conversation ownership and metadata,created_at,DATETIME,false,,false,false,Timestamp field for created at.
+chat_conversations,Persistent conversation ownership and metadata,updated_at,DATETIME,false,,false,false,Timestamp field for updated at.
+chat_conversations,Persistent conversation ownership and metadata,deleted_at,DATETIME,false,,true,false,Timestamp field for deleted at.
+chat_messages,"Stored turns, citations, and response state",id,VARCHAR(36),true,,false,false,"Primary identifier for Stored turns, citations, and response state."
+chat_messages,"Stored turns, citations, and response state",conversation_id,VARCHAR(36),false,chat_conversations.id,false,false,References chat_conversations.id.
+chat_messages,"Stored turns, citations, and response state",role,VARCHAR(20),false,,false,false,"Stored role value for Stored turns, citations, and response state."
+chat_messages,"Stored turns, citations, and response state",content,TEXT,false,,false,false,"Stored content value for Stored turns, citations, and response state."
+chat_messages,"Stored turns, citations, and response state",citations,JSON,false,,true,false,"Stored citations value for Stored turns, citations, and response state."
+chat_messages,"Stored turns, citations, and response state",message_metadata,JSON,false,,true,false,"Stored message metadata value for Stored turns, citations, and response state."
+chat_messages,"Stored turns, citations, and response state",status,VARCHAR(40),false,,false,false,"Stored status value for Stored turns, citations, and response state."
+chat_messages,"Stored turns, citations, and response state",created_at,DATETIME,false,,false,false,Timestamp field for created at.
+classification_predictions,Classifier output and review state,id,VARCHAR(36),true,,false,false,Primary identifier for Classifier output and review state.
+classification_predictions,Classifier output and review state,article_id,VARCHAR(36),false,news_articles.id,true,false,References news_articles.id.
+classification_predictions,Classifier output and review state,model_id,VARCHAR(160),false,,false,false,Stored model id value for Classifier output and review state.
+classification_predictions,Classifier output and review state,model_version,VARCHAR(80),false,,true,false,Stored model version value for Classifier output and review state.
+classification_predictions,Classifier output and review state,predicted_category,VARCHAR(80),false,,false,false,Stored predicted category value for Classifier output and review state.
+classification_predictions,Classifier output and review state,score_type,VARCHAR(40),false,,false,false,Stored score type value for Classifier output and review state.
+classification_predictions,Classifier output and review state,top_score,FLOAT,false,,true,false,Stored top score value for Classifier output and review state.
+classification_predictions,Classifier output and review state,scores,JSON,false,,true,false,Stored scores value for Classifier output and review state.
+classification_predictions,Classifier output and review state,input_hash,VARCHAR(64),false,,true,false,Stored hash value for input.
+classification_predictions,Classifier output and review state,is_current,BOOLEAN,false,,false,false,Boolean status flag for is current.
+classification_predictions,Classifier output and review state,corrected_category,VARCHAR(80),false,,true,false,Stored corrected category value for Classifier output and review state.
+classification_predictions,Classifier output and review state,reviewed_at,DATETIME,false,,true,false,Timestamp field for reviewed at.
+classification_predictions,Classifier output and review state,reviewed_by,VARCHAR(160),false,,true,false,Stored reviewed by value for Classifier output and review state.
+classification_predictions,Classifier output and review state,created_at,DATETIME,false,,false,false,Timestamp field for created at.
+data_sources,Publisher/feed configuration,id,VARCHAR(36),true,,false,false,Primary identifier for Publisher/feed configuration.
+data_sources,Publisher/feed configuration,name,VARCHAR(160),false,,false,true,Stored name value for Publisher/feed configuration.
+data_sources,Publisher/feed configuration,slug,VARCHAR(80),false,,true,true,Stored slug value for Publisher/feed configuration.
+data_sources,Publisher/feed configuration,base_url,VARCHAR(2048),false,,false,false,URL value for base url.
+data_sources,Publisher/feed configuration,ingestion_method,VARCHAR(40),false,,false,false,Stored ingestion method value for Publisher/feed configuration.
+data_sources,Publisher/feed configuration,feed_url,VARCHAR(2048),false,,true,false,URL value for feed url.
+data_sources,Publisher/feed configuration,terms_url,VARCHAR(2048),false,,true,false,URL value for terms url.
+data_sources,Publisher/feed configuration,is_active,BOOLEAN,false,,false,false,Boolean status flag for is active.
+data_sources,Publisher/feed configuration,last_success_at,DATETIME,false,,true,false,Timestamp field for last success at.
+data_sources,Publisher/feed configuration,created_at,DATETIME,false,,false,false,Timestamp field for created at.
+data_sources,Publisher/feed configuration,updated_at,DATETIME,false,,false,false,Timestamp field for updated at.
+ingestion_failures,Ingestion stage failure details,id,VARCHAR(36),true,,false,false,Primary identifier for Ingestion stage failure details.
+ingestion_failures,Ingestion stage failure details,run_id,VARCHAR(36),false,ingestion_runs.id,false,false,References ingestion_runs.id.
+ingestion_failures,Ingestion stage failure details,stage,VARCHAR(50),false,,false,false,Stored stage value for Ingestion stage failure details.
+ingestion_failures,Ingestion stage failure details,reference,VARCHAR(512),false,,true,false,Stored reference value for Ingestion stage failure details.
+ingestion_failures,Ingestion stage failure details,error_type,VARCHAR(120),false,,false,false,Stored error type value for Ingestion stage failure details.
+ingestion_failures,Ingestion stage failure details,message,VARCHAR(1000),false,,false,false,Stored message value for Ingestion stage failure details.
+ingestion_failures,Ingestion stage failure details,created_at,DATETIME,false,,false,false,Timestamp field for created at.
+ingestion_runs,Bounded ingestion execution totals,id,VARCHAR(36),true,,false,false,Primary identifier for Bounded ingestion execution totals.
+ingestion_runs,Bounded ingestion execution totals,source_id,VARCHAR(36),false,data_sources.id,false,false,References data_sources.id.
+ingestion_runs,Bounded ingestion execution totals,status,VARCHAR(30),false,,false,false,Stored status value for Bounded ingestion execution totals.
+ingestion_runs,Bounded ingestion execution totals,requested_limit,INTEGER,false,,true,false,Numeric value for requested limit.
+ingestion_runs,Bounded ingestion execution totals,fetched_count,INTEGER,false,,false,false,Numeric value for fetched count.
+ingestion_runs,Bounded ingestion execution totals,inserted_count,INTEGER,false,,false,false,Numeric value for inserted count.
+ingestion_runs,Bounded ingestion execution totals,duplicate_count,INTEGER,false,,false,false,Numeric value for duplicate count.
+ingestion_runs,Bounded ingestion execution totals,failed_count,INTEGER,false,,false,false,Numeric value for failed count.
+ingestion_runs,Bounded ingestion execution totals,started_at,DATETIME,false,,false,false,Timestamp field for started at.
+ingestion_runs,Bounded ingestion execution totals,completed_at,DATETIME,false,,true,false,Timestamp field for completed at.
+news_articles,Publisher-attributed article metadata and excerpts,id,VARCHAR(36),true,,false,false,Primary identifier for Publisher-attributed article metadata and excerpts.
+news_articles,Publisher-attributed article metadata and excerpts,source_id,VARCHAR(36),false,data_sources.id,false,false,References data_sources.id.
+news_articles,Publisher-attributed article metadata and excerpts,category_id,VARCHAR(36),false,article_categories.id,true,false,References article_categories.id.
+news_articles,Publisher-attributed article metadata and excerpts,admin_category_id,VARCHAR(36),false,article_categories.id,true,false,References article_categories.id.
+news_articles,Publisher-attributed article metadata and excerpts,source_external_id,VARCHAR(512),false,,true,false,Stored source external id value for Publisher-attributed article metadata and excerpts.
+news_articles,Publisher-attributed article metadata and excerpts,title,VARCHAR(1000),false,,false,false,Stored title value for Publisher-attributed article metadata and excerpts.
+news_articles,Publisher-attributed article metadata and excerpts,content,TEXT,false,,false,false,Stored content value for Publisher-attributed article metadata and excerpts.
+news_articles,Publisher-attributed article metadata and excerpts,excerpt,TEXT,false,,true,false,Stored excerpt value for Publisher-attributed article metadata and excerpts.
+news_articles,Publisher-attributed article metadata and excerpts,author,VARCHAR(250),false,,true,false,Stored author value for Publisher-attributed article metadata and excerpts.
+news_articles,Publisher-attributed article metadata and excerpts,source_category,VARCHAR(120),false,,true,false,Stored source category value for Publisher-attributed article metadata and excerpts.
+news_articles,Publisher-attributed article metadata and excerpts,language,VARCHAR(12),false,,false,false,Stored language value for Publisher-attributed article metadata and excerpts.
+news_articles,Publisher-attributed article metadata and excerpts,image_url,VARCHAR(2048),false,,true,false,URL value for image url.
+news_articles,Publisher-attributed article metadata and excerpts,source_metadata,JSON,false,,true,false,Stored source metadata value for Publisher-attributed article metadata and excerpts.
+news_articles,Publisher-attributed article metadata and excerpts,original_url,VARCHAR(2048),false,,false,true,URL value for original url.
+news_articles,Publisher-attributed article metadata and excerpts,content_hash,VARCHAR(64),false,,false,false,Stored hash value for content.
+news_articles,Publisher-attributed article metadata and excerpts,published_at,DATETIME,false,,true,false,Timestamp field for published at.
+news_articles,Publisher-attributed article metadata and excerpts,collected_at,DATETIME,false,,false,false,Timestamp field for collected at.
+news_articles,Publisher-attributed article metadata and excerpts,updated_at,DATETIME,false,,false,false,Timestamp field for updated at.
+news_articles,Publisher-attributed article metadata and excerpts,deleted_at,DATETIME,false,,true,false,Timestamp field for deleted at.
+retrieval_metadata,Lexical retrieval document features,id,VARCHAR(36),true,,false,false,Primary identifier for Lexical retrieval document features.
+retrieval_metadata,Lexical retrieval document features,article_id,VARCHAR(36),false,news_articles.id,false,true,References news_articles.id.
+retrieval_metadata,Lexical retrieval document features,text_hash,VARCHAR(64),false,,false,false,Stored hash value for text.
+retrieval_metadata,Lexical retrieval document features,indexed_at,DATETIME,false,,true,false,Timestamp field for indexed at.
+retrieval_metadata,Lexical retrieval document features,index_version,VARCHAR(80),false,,true,false,Stored index version value for Lexical retrieval document features.
+retrieval_metadata,Lexical retrieval document features,term_frequencies,JSON,false,,true,false,Stored term frequencies value for Lexical retrieval document features.
+retrieval_metadata,Lexical retrieval document features,title_term_frequencies,JSON,false,,true,false,Stored title term frequencies value for Lexical retrieval document features.
+retrieval_metadata,Lexical retrieval document features,document_length,INTEGER,false,,false,false,Stored document length value for Lexical retrieval document features.
+roles,Role catalog,id,VARCHAR(36),true,,false,false,Primary identifier for Role catalog.
+roles,Role catalog,name,VARCHAR(40),false,,false,true,Stored name value for Role catalog.
+roles,Role catalog,description,VARCHAR(250),false,,true,false,Stored description value for Role catalog.
+user_feedback,Reader feedback on predictions,id,VARCHAR(36),true,,false,false,Primary identifier for Reader feedback on predictions.
+user_feedback,Reader feedback on predictions,user_id,VARCHAR(36),false,users.id,true,false,References users.id.
+user_feedback,Reader feedback on predictions,prediction_id,VARCHAR(36),false,classification_predictions.id,false,false,References classification_predictions.id.
+user_feedback,Reader feedback on predictions,is_correct,BOOLEAN,false,,true,false,Boolean status flag for is correct.
+user_feedback,Reader feedback on predictions,corrected_category,VARCHAR(80),false,,true,false,Stored corrected category value for Reader feedback on predictions.
+user_feedback,Reader feedback on predictions,comment,TEXT,false,,true,false,Stored comment value for Reader feedback on predictions.
+user_feedback,Reader feedback on predictions,created_at,DATETIME,false,,false,false,Timestamp field for created at.
+user_preferences,Reader filters and retention preferences,id,VARCHAR(36),true,,false,false,Primary identifier for Reader filters and retention preferences.
+user_preferences,Reader filters and retention preferences,user_id,VARCHAR(36),false,users.id,false,true,References users.id.
+user_preferences,Reader filters and retention preferences,categories,JSON,false,,true,false,Stored categories value for Reader filters and retention preferences.
+user_preferences,Reader filters and retention preferences,sources,JSON,false,,true,false,Stored sources value for Reader filters and retention preferences.
+user_preferences,Reader filters and retention preferences,conversation_retention_days,INTEGER,false,,false,false,Stored conversation retention days value for Reader filters and retention preferences.
+user_preferences,Reader filters and retention preferences,created_at,DATETIME,false,,false,false,Timestamp field for created at.
+user_preferences,Reader filters and retention preferences,updated_at,DATETIME,false,,false,false,Timestamp field for updated at.
+user_roles,User and role association,user_id,VARCHAR(36),true,users.id,false,false,References users.id.
+user_roles,User and role association,role_id,VARCHAR(36),true,roles.id,false,false,References roles.id.
+users,User identity and credential state,id,VARCHAR(36),true,,false,false,Primary identifier for User identity and credential state.
+users,User identity and credential state,email,VARCHAR(320),false,,false,true,Stored email value for User identity and credential state.
+users,User identity and credential state,display_name,VARCHAR(120),false,,true,false,Stored display name value for User identity and credential state.
+users,User identity and credential state,password_hash,VARCHAR(255),false,,true,false,Stored hash value for password.
+users,User identity and credential state,is_active,BOOLEAN,false,,false,false,Boolean status flag for is active.
+users,User identity and credential state,created_at,DATETIME,false,,false,false,Timestamp field for created at.
+users,User identity and credential state,updated_at,DATETIME,false,,false,false,Timestamp field for updated at.
+users,User identity and credential state,last_login_at,DATETIME,false,,true,false,Timestamp field for last login at.

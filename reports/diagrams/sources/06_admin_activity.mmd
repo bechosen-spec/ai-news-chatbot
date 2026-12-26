@@ -1,0 +1,9 @@
+flowchart TD
+start((Start)) --> A[Administrator signs in]
+A --> B{Administrator role?}
+B -->|No| R[Reject / redirect to login]
+B -->|Yes| C[Inspect counts and sources]
+C --> D[Choose correction, soft-delete or bounded ingestion]
+D --> E[Validate CSRF and request]
+E --> F[Persist change and audit entry]
+F --> end((End))

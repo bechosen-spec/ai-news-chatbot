@@ -1,0 +1,9 @@
+flowchart TD
+start((Start)) --> A[Open registration form]
+A --> B[Validate fields and CSRF/origin]
+B --> C{Valid and permitted?}
+C -->|No| R[Reject with safe error]
+C -->|Yes| D[Hash password and create user]
+D --> E[Create session and CSRF state]
+E --> F[Set secure cookie and return profile]
+F --> end((End))
