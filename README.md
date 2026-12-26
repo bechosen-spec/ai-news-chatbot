@@ -67,14 +67,19 @@ session authentication, persistent chat, and role-protected administration. See
 [Phase 2C architecture](docs/phase_2c_architecture.md) and
 [authentication details](docs/phase_2c_authentication.md) for contracts and security behavior.
 
-The frontend and FastAPI backend are prepared as separate Vercel projects from this monorepo. The
-backend project uses the repository root and Vercel's Python ASGI runtime. The frontend project uses
-`frontend/` and its SPA fallback. Both can use Neon or another managed PostgreSQL provider. Use
-same-site custom domains for browser session cookies, such as `news.example.com` and
-`api.example.com`. The Vercel backend configuration includes a bounded daily cron for RSS ingestion.
-See [the deployment plan](docs/deployment_plan.md) and the
-[backend environment example](backend/.env.example) before provisioning the projects and database.
-No production deployment has been made.
+Production deployments are configured in the existing Vercel projects. The React site is at
+[`https://ai-news-chatbot-frontend-sigma.vercel.app`](https://ai-news-chatbot-frontend-sigma.vercel.app)
+and the FastAPI API alias is
+[`https://ai-news-chatbot.vercel.app`](https://ai-news-chatbot.vercel.app). The frontend's Vercel
+rewrite sends `/api/*` requests to the backend, so browser API calls use the frontend origin.
+`VITE_API_BASE_URL=/` and `VITE_CSRF_COOKIE_NAME=ai_news_csrf` are the production build settings.
+The backend runs on Vercel's Python 3.13 runtime, includes the selected SVM artifact, and has a
+daily bounded ingestion cron configured. Neon production schema is at Alembic head `0004_application_auth`.
+
+Vercel Deployment Protection remains enabled on the project aliases. Live HTTP checks from the
+deployment environment timed out, so the site, API responses, login, provider-backed chat, and
+scheduled ingestion are not reported as live-verified. See the [deployment record](docs/deployment_plan.md)
+for deployment IDs, database verification, test results, and remaining access limitations.
 
 For all supported commands and current environment variables, see
 [frontend setup](docs/phase_2c_frontend.md). Never put provider, database, or admin credentials in
@@ -105,9 +110,8 @@ The separate public smoke test uses API-shaped browser fixtures. These are not p
 provider demonstration. Verification evidence and environment limits are recorded in
 [Phase 2C testing](docs/phase_2c_testing.md).
 
-At the latest local smoke check, the project SQLite database contained 10 real Punch RSS records
-and the selected model artifact was available. The live provider was disabled, so a provider-backed
-chat demonstration still needs configured server-side credentials.
+Local test fixtures are not evidence of production ingestion. No production Punch ingestion or
+provider-backed response was verified during the deployment checks.
 
 ## Earlier project research
 

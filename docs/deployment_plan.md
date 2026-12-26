@@ -8,8 +8,8 @@
   `backend.app.main:app` without changing the application entry point.
 - Neon or another managed PostgreSQL provider stores articles, sessions, conversations, and
   ingestion history. Database and provider credentials stay in the backend project's environment.
-- The frontend and API use custom hostnames under the same registrable domain, for example
-  `news.example.com` and `api.example.com`. This keeps browser cookies in a same-site context.
+- The frontend production project proxies `/api/*` to the backend project with a Vercel rewrite.
+  Browser requests, session cookies, and the CSRF cookie therefore use the frontend origin.
 
 The projects can be connected to the same Git repository with separate Vercel Root Directory
 settings. Vercel supports monorepos this way. This repository is not an npm workspace, so assume
@@ -51,12 +51,12 @@ The generated function also contains Vercel's `uv` runtime-dependency setup conf
 committed lockfile. Some public Python dependencies may therefore be installed into the function's
 temporary directory on a cold start. A local macOS process importing FastAPI and loading the
 selected model for classification peaked at 186,613,760 bytes RSS. This is an indicative local
-measurement, not a Vercel Linux measurement. The exact remote cold-start duration and peak memory
-were not measured because no function was deployed. The documented memory ceiling is 2 GB on Hobby
-and 4 GB on Pro or Enterprise. The configured function duration is 300 seconds, within Hobby's
-limit and the default Pro/Enterprise limit. Measure cold-start latency and peak memory in a
-non-production Vercel deployment before public launch. If runtime dependency installation or those
-measurements are unsuitable, keep FastAPI on Railway and use Neon for PostgreSQL.
+measurement, not a Vercel Linux measurement. The Production function was later inspected at 2 GB
+memory and 300 seconds, and its reported output was about 53.4 MB. These settings are within the
+documented Hobby limits and the deployment is `READY`. Remote cold-start behavior and peak runtime
+memory remain unmeasured because live HTTP requests could not reach the function. If runtime
+dependency installation or those measurements prove unsuitable after reachability is restored, keep
+FastAPI on Railway and use Neon for PostgreSQL.
 
 Official references reviewed on 2026-12-23
 
@@ -75,16 +75,15 @@ for local and CI installs. `vercel.json` includes the model files, sets a 300 se
 function duration, and registers a daily production cron at 05:00 UTC.
 
 For the frontend project, set the Root Directory to `frontend/`, use `npm run build`, and set the
-output directory to `dist`. Its `vercel.json` keeps the SPA fallback. Set
-`VITE_API_BASE_URL=https://api.example.com` in the frontend project's production environment.
-`VITE_CSRF_COOKIE_NAME` must match the backend cookie name. These variables are public build-time
-settings and must not contain secrets.
+output directory to `dist`. Its `vercel.json` rewrites `/api/*` to the backend alias before applying
+the SPA fallback. Production uses `VITE_API_BASE_URL=/` and
+`VITE_CSRF_COOKIE_NAME=ai_news_csrf`. These variables are public build-time settings and must not
+contain secrets.
 
-Vercel's default project hostnames use separate `*.vercel.app` sites. Browser authentication
-between two project hostnames may therefore be treated as third-party cookie traffic. Setting
-`SameSite=None` alone cannot overcome browsers that block third-party cookies. Use same-site custom
-domains for production. If authentication must work on preview hostnames, provide same-site preview
-domains or add a same-origin API proxy before relying on preview sign-in.
+The rewrite keeps browser API traffic on the frontend origin and avoids a browser cross-site cookie
+dependency. Both Vercel project aliases currently have Vercel Deployment Protection enabled. That
+platform gate remains in place, so alias access requires Vercel authentication. This access gate is
+separate from the application's own session authentication.
 
 ## Backend environment
 
@@ -98,10 +97,11 @@ Production environment. Replace all placeholders. Do not commit the resulting va
 - Keep `DB_POOL_SIZE=1` and `DB_MAX_OVERFLOW=0` for each warm serverless instance. Use the Neon
   pooled endpoint and keep Vercel and Neon in nearby regions. The engine uses connection health
   checks and recycles idle connections.
-- Set `ALLOWED_ORIGINS` to the exact frontend production origin. Add only the preview origins that
-  are deliberately used. Credentialed CORS must not use `*`.
-- Set `COOKIE_SECURE=true` and `COOKIE_SAMESITE=lax` for HTTPS sibling custom domains. Cookies
-  remain host-only on the API hostname. Do not set a broad cookie `Domain`.
+- Set `ALLOWED_ORIGINS` to the exact frontend production origin. The current value is
+  `https://ai-news-chatbot-frontend-sigma.vercel.app`. Add only deliberately used preview origins.
+  Credentialed CORS must not use `*`.
+- Set `COOKIE_SECURE=true` and `COOKIE_SAMESITE=lax`. The browser-facing API is same-origin through
+  the frontend rewrite, and cookies remain host-only. Do not set a broad cookie `Domain`.
 - Set a random `CRON_SECRET` of at least 16 characters in the Vercel backend project's Production
   environment. Vercel sends it as a bearer token to the scheduled endpoint.
 - Add `LLM_PROVIDER=openai` and server-side `LLM_API_KEY` only if live chat is enabled. The provider
@@ -122,10 +122,11 @@ it again from `GET /api/v1/auth/csrf` after a page load. Unsafe requests send th
 `X-CSRF-Token`. FastAPI checks the token against the session record and checks the exact browser
 origin. CORS allows credentials only for configured origins.
 
-Sibling custom domains such as `news.example.com` and `api.example.com` are cross-origin but
-same-site. The API cookie stays host-only on `api.example.com`; the browser sends it to the API when
-the fetch uses credentials. `SameSite=Lax` and `Secure` apply to this HTTPS setup. Default Vercel
-project domains and many preview URLs are cross-site, so production auth must not depend on them.
+The frontend makes credentialed same-origin requests through `/api/*`. The browser receives the
+session and CSRF cookies from the frontend origin, while the rewrite forwards API requests to the
+backend. `SameSite=Lax` and `Secure` apply to the HTTPS production alias. Backend CORS still checks
+the exact frontend origin. End-to-end cookie behavior has not been live-verified because the
+production aliases could not be reached from the deployment-check environment.
 
 Session contents, revocation, expiry, and CSRF state are in PostgreSQL. No session relies on a
 function's local filesystem or process memory. A deployment must still verify the chosen browser
@@ -148,9 +149,13 @@ Do not run schema migrations during module import or function startup. Use this 
 7. Confirm database backups, Neon pooling, WAF rate limits, and cron logs before enabling public
    traffic.
 
-The migration suite currently verifies SQLite upgrade and downgrade. No PostgreSQL service is
-available in this environment, so the PostgreSQL migration is not yet verified. The commands above
-are a deployment procedure, not an automatic production migration.
+Production migration was completed against the selected Neon project, `production` branch, and
+`neondb` database. The migration ran in one transaction after reviewing the upgrade revisions for
+destructive upgrade operations. Verification reported Alembic head `0004_application_auth`, 17
+public base tables, 65 indexes, 15 foreign keys, and 11 unique constraints. Before migration, the
+Neon Console showed a six-hour history window and no explicit snapshot. The schema verification
+does not verify app-level data or a restore operation. The SQLite migration tests remain useful for
+local coverage but are not the source of this production PostgreSQL result.
 
 ## Scheduled ingestion
 
@@ -160,27 +165,65 @@ value against `CRON_SECRET`, fails closed when it is absent, and runs the existi
 with a fixed limit of 50. It writes the same ingestion history and audit records as administrator
 ingestion. It does not keep a worker running between invocations.
 
-The schedule is compatible with Vercel Hobby's once-daily limit. Vercel cron requests may be
-repeated or missed around deployment changes, so article ingestion remains duplicate-aware and
-operators should monitor the persisted run history. If the product needs more frequent polling,
-use Vercel Pro or a separate managed scheduler. If a job needs durable queueing, long retries, or
-execution beyond the function limit, run the ingestion command as a one-off managed job or retain
-the Railway backend and use Railway Cron.
+The schedule is present in the current Production backend deployment and is compatible with
+Vercel Hobby's once-daily limit. No production cron invocation or ingestion run was verified.
+Vercel cron requests may be repeated or missed around deployment changes, so article ingestion
+remains duplicate-aware and operators should monitor the persisted run history. If the product
+needs more frequent polling, use Vercel Pro or a separate managed scheduler. If a job needs durable
+queueing, long retries, or execution beyond the function limit, run the ingestion command as a
+one-off managed job or retain the Railway backend and use Railway Cron.
 
 ## When Vercel is not a fit
 
 Vercel can run the existing FastAPI application and this model artifact within its documented
-Python bundle limit. The deployment caveats are operational. Cookie authentication needs a
-same-site domain arrangement, and the current in-memory auth limiter is not a global limit across
-serverless instances. The Hobby cron cadence is daily. The local Python function build succeeded,
-but runtime dependency installation and memory behavior have not been exercised in a deployed
-function. PostgreSQL has not been exercised here.
+Python bundle limit. The deployment caveats are operational. The same-origin rewrite is configured,
+and the current in-memory auth limiter is not a global limit across serverless instances. The Hobby
+cron cadence is daily. The production function is deployed and its runtime settings were inspected.
+The Neon schema migration and metadata verification succeeded. Runtime HTTP behavior, remote
+memory use, and cookie flow remain unverified because live requests could not reach the aliases.
 
-If same-site custom domains and Vercel WAF rate limits are unavailable or unsuitable, the minimal
-alternative is to keep the FastAPI container on Railway, point it at Neon, and leave the React app
-on Vercel. That avoids changing the FastAPI application and can keep frontend and API cookies under
-a custom shared site. Use Railway Cron or another managed scheduler if ingestion needs more than a
-daily Vercel Hobby schedule.
+Vercel is hosting both deployments and the current FastAPI function settings are within the
+configured limits. The remaining production issue is reachability from the current verification
+environment, with Deployment Protection still enabled. The process-local authentication limiter
+also remains per warm function instance, and no shared Vercel WAF rule was verified. If Vercel
+proves unsuitable after access is restored, the minimal alternative is to keep the existing FastAPI
+container on Railway, point it at Neon, and leave React on Vercel. That avoids changing the FastAPI
+application. Use a managed scheduler if ingestion needs more than the daily Vercel Hobby schedule.
 
-No production deployment, database migration, provider secret configuration, or cron invocation
-was performed for this preparation.
+## Production execution record
+
+Checked on 2026-12-26. The current Git `main` was synchronized with `origin/main` at SHA
+`1a98cc77ad58c5f5379bc65a72da5ca377ea0cbd` before this record was added. Both existing Vercel
+projects deployed to Production and reported `READY`:
+
+- Backend deployment `dpl_5akqbFjbPFFPQhLwkBELDszfKgjy`, alias
+  `https://ai-news-chatbot.vercel.app`. Vercel inspection reported Python 3.13, 2,048 MiB function
+  memory, 300-second timeout, and a 53,443,279-byte function output. The SVM artifact and metadata
+  are included by `vercel.json`.
+- Frontend deployment `dpl_8EGqTC7f49YZRwH3xKKjP44qU5Zj`, alias
+  `https://ai-news-chatbot-frontend-sigma.vercel.app`. Vercel inspection reported a ready Vite
+  production build and the `/api/*` rewrite to the backend alias.
+
+The earlier backend deployment exposed a missing `psycopg2` runtime dependency because Vercel's
+PostgreSQL URI used the default driver. The connection URL handling was corrected to use the
+already-packaged Psycopg 3 driver, tested, deployed, and its deployment became `READY`. The first
+frontend deploy used a working directory that doubled the configured project root and failed. It
+was retried from the repository root and became `READY`. A subsequent read-only request from this
+environment to each live alias and API health/news endpoint failed at network connection with
+`fetch failed`. The browser likewise reported a timeout. Deployment readiness is confirmed, while
+live application responses are not.
+
+Vercel Deployment Protection is still enabled on the project aliases. No bypass secret was retained.
+No OpenAI response, production SVM inference, live article listing, registration/login flow, admin
+action, or Punch RSS ingestion was verified. The cron configuration is deployed, but no scheduled
+or manual production run was initiated. These checks remain outstanding until the aliases are
+reachable through the existing protection and network path.
+
+Local verification on the docs-updated working tree passed Ruff lint and format checks, 39 backend
+tests, frontend TypeScript checking, ESLint, Prettier, 9 Vitest tests, the Vite production build,
+and 2 Playwright end-to-end tests. Playwright exercised the local test FastAPI service and Vite
+site. Those results do not substitute for tests against the protected production aliases.
+
+The repository's deployment corrections were pushed directly to `main` in commits `37aa782`
+(`Normalize PostgreSQL URLs to Psycopg 3`) and `1a98cc7`
+(`Route frontend API requests through Vercel proxy`). This deployment record is documentation-only.
