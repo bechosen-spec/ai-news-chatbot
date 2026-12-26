@@ -1,3 +1,9 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://ai-news-chatbot.vercel.app/api/$1"
+    },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }
