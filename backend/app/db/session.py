@@ -11,6 +11,10 @@ from sqlalchemy.pool import StaticPool
 def create_database_engine(
     database_url: str, *, pool_size: int = 1, max_overflow: int = 0
 ) -> Engine:
+    scheme, separator, address = database_url.partition("://")
+    if separator and scheme in {"postgres", "postgresql", "postgresql+psycopg2"}:
+        database_url = f"postgresql+psycopg://{address}"
+
     options: dict = {"pool_pre_ping": True}
     if database_url == "sqlite://":
         options.update(

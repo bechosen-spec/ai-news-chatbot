@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 
 from backend.app.db.base import Base
 from backend.app.db.models import ArticleCategory, DataSource, NewsArticle, User
+from backend.app.db.session import create_database_engine
 
 
 def test_models_and_constraints_initialize():
@@ -30,3 +31,17 @@ def test_models_and_constraints_initialize():
         session.add(User(email="reader@example.com"))
         with pytest.raises(IntegrityError):
             session.commit()
+
+
+@pytest.mark.parametrize(
+    "database_url",
+    [
+        "postgres://user:password@example.invalid/news",
+        "postgresql://user:password@example.invalid/news",
+        "postgresql+psycopg2://user:password@example.invalid/news",
+    ],
+)
+def test_postgresql_urls_use_packaged_psycopg_driver(database_url):
+    engine = create_database_engine(database_url)
+
+    assert engine.url.drivername == "postgresql+psycopg"
